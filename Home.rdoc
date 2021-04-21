@@ -62,16 +62,19 @@ Then we place the attribute interceptor on the respective prop near the attribut
 
 Then we launch the serialization using the static class *SerializationInterceptor.Interceptor* like this:
 
-    var serializedObj = SerializationInterceptor.Interceptor.InterceptSerialization(obj, objType, (o, t) =>
-    {
-        var serializer = new JsonSerializer { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
-        using var stream = new MemoryStream();
-        using var streamWriter = new StreamWriter(stream);
-        using var jsonTextWriter = new JsonTextWriter(streamWriter);
-        serializer.Serialize(jsonTextWriter, o, t);
-        jsonTextWriter.Flush();
-        return Encoding.Default.GetString(stream.ToArray());
-    });
+    var serializedObj = SerializationInterceptor.Interceptor.InterceptSerialization(
+        obj,
+        objType,
+        (o, t) =>
+        {
+            var serializer = new JsonSerializer { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
+            using var stream = new MemoryStream();
+            using var streamWriter = new StreamWriter(stream);
+            using var jsonTextWriter = new JsonTextWriter(streamWriter);
+            serializer.Serialize(jsonTextWriter, o, t);
+            jsonTextWriter.Flush();
+            return Encoding.Default.GetString(stream.ToArray());
+        });
 
 Deserialization is as easy as that:
 
