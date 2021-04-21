@@ -1,9 +1,11 @@
 = Welcome to the SerializationInterceptor wiki!
 
 This package can be used to intercept attribute param values during serialization/deserialization process.
-=== IMPORTANT:
+=== NOTES
+It's THREAD SAFE.
+=== IMPORTANT
 Use this tool when no other option left. Avoid using it, as it drastically hits the performance due to heavy use of reflection behind the scene.
-=== LIMITATIONS:
+=== LIMITATIONS
 - Fields not supported. Only public non-static props are serialized/deserialized;
 - Root type and types of the props must be public(not declared in any non-public types either) and have a default parameterless constructor;
 - Only params of type and property attributes can be intercepted;
@@ -84,4 +86,4 @@ Deserialization is as easy as that:
             return serializer.Deserialize(jsonTextReader, t);
         });
 
-Hope this tutorial helped you. Good luck! :)
+Hope this tutorial and package helped you. Good luck! :)
