@@ -18,7 +18,7 @@ Let's look at how we can intercept the serialization attribute param values in r
 
 First we create our interceptor attribute, inheriting from the abstract class *SerializationInterceptor.Attributes.InterceptorAttribute*:
 
-    internal class JsonPropertyInterceptorAttribute : SerializationInterceptor.Attributes.InterceptorAttribute
+    public class JsonPropertyInterceptorAttribute : SerializationInterceptor.Attributes.InterceptorAttribute
     {
         public JsonPropertyInterceptorAttribute(string interceptorId)
             : base(interceptorId, typeof(JsonPropertyAttribute))
