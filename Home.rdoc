@@ -23,7 +23,7 @@ First we create our interceptor attribute, inheriting from the abstract class *S
         {
         }
 
-        protected override AttributeBuilderParams Intercept(AttributeBuilderParams originalAttributeBuilderParams)
+        protected override SerializationInterceptor.Attributes.AttributeBuilderParams Intercept(SerializationInterceptor.Attributes.AttributeBuilderParams originalAttributeBuilderParams)
         {
             object value;
             switch (InterceptorId)
