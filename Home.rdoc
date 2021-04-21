@@ -31,10 +31,10 @@ First we create our interceptor attribute, inheriting from the abstract class *S
             switch (InterceptorId)
             {
                 case "some id":
-                    value = "some value"; // of course we can do some calculations and put here any value of any type that the intercepted attribute accepts
+                    value = "some value";
                     break;
                 case "another id":
-                    value = "another value"; // same here
+                    value = "another value";
                     break;
                 default:
                     return originalAttributeBuilderParams;
