@@ -8,7 +8,7 @@ Use this tool when no other option left. Avoid using it, as it drastically hits 
 === LIMITATIONS
 - Fields not supported. Only public non-static props are serialized/deserialized;
 - Root type and types of the props must be public(not declared in any non-public types either) and have a default parameterless constructor;
-- Only params of type and property attributes can be intercepted;
+- Only param values of type and property attributes can be intercepted;
 - Not all enumerables supported. Allowed only arrays of any number of dimensions supported by CLR and types from System.Collections.Generic that implement generic ICollection interface;
 - Inheritance supported partially. If you have a prop of type X and assign to that prop a value of type Y and Y is a subclass of X, then only props of type X will be serialized/deserialized, those of type Y which are not in X will be ignored;
 
@@ -25,7 +25,7 @@ First we create our interceptor attribute, inheriting from the abstract class *S
         {
         }
 
-        protected override SerializationInterceptor.Attributes.AttributeBuilderParams Intercept(SerializationInterceptor.Attributes.AttributeBuilderParams originalAttributeBuilderParams)
+        protected override SerializationInterceptor.Attributes.AttributeBuilderParams Intercept(SerializationInterceptor.Attributes.AttributeBuilderParams originalAttributeBuilderParams, object context)
         {
             object value;
             switch (InterceptorId)
