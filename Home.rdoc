@@ -44,7 +44,7 @@ First we create our interceptor attribute, inheriting from the abstract class *S
         }
     }
 
-Then we place the attribute interceptor on the respective prop near the attribute we want to intercept:
+Then we place the interceptor attribute on the respective prop near the attribute we want to intercept:
 
     public class Report
     {
