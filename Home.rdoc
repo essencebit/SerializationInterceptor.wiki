@@ -1,5 +1,7 @@
 = Welcome to the SerializationInterceptor wiki!
 
+Nuget link: https://www.nuget.org/packages/SerializationInterceptor/
+
 This package can be used to intercept attribute param values during serialization/deserialization process.
 === NOTES
 It's THREAD SAFE.
