@@ -6,28 +6,28 @@ This package can be used to intercept attribute param values during serializatio
 === NOTES
 It's THREAD SAFE.
 === IMPORTANT
-Use this tool when no other option left. Avoid using it, as it drastically hits the performance due to heavy use of reflection behind the scene.
+Use this tool when no other option left. Avoid using it, as it drastically hits the performance due to heavy use of reflection behind the scene. Never use it in combo with *Newtonsoft.Json*, as the memory allocated for dynamically generated types will never get cleaned up, because of *Newtonsoft.Json* holding the references to those types in his internal cache for faster contract-resolve operations. You can use any serializer which does not implement any caching, or the caching can be disabled. For more info please go to *How It Work* section.
 === LIMITATIONS
 - Fields not supported. Only public non-static props are serialized/deserialized;
 - Root type and types of the props must be public(not declared in any non-public types either) and have a default parameterless constructor;
-- Only param values of type and property attributes can be intercepted;
+- Only param values of attributes attached to types and properties can be intercepted;
 - Not all enumerables supported. Allowed only arrays of any number of dimensions supported by CLR and types from System.Collections.Generic that implement generic ICollection interface;
 - Inheritance supported partially. If you have a prop of type X and assign to that prop a value of type Y and Y is a subclass of X, then only props of type X will be serialized/deserialized, those of type Y which are not in X will be ignored;
 
 == USAGE
 
-Let's look at how we can intercept the serialization attribute param values in run-time. In the example below we're going to intercept *Newtonsoft.Json* serialization and deserialization.
+Let's look at how we can intercept the serialization attribute param values in run-time. In the example below we're going to intercept *System.Text.Json* serialization and deserialization.
 
 First we create our interceptor attribute, inheriting from the abstract class *SerializationInterceptor.Attributes.InterceptorAttribute*:
 
-    public class JsonPropertyInterceptorAttribute : SerializationInterceptor.Attributes.InterceptorAttribute
+    public class JsonPropertyNameInterceptorAttribute : SerializationInterceptor.Attributes.InterceptorAttribute
     {
-        public JsonPropertyInterceptorAttribute(string interceptorId)
-            : base(interceptorId, typeof(JsonPropertyAttribute))
+        public JsonPropertyNameInterceptorAttribute(string interceptorId)
+            : base(interceptorId, typeof(JsonPropertyNameAttribute))
         {
         }
 
-        protected override SerializationInterceptor.Attributes.AttributeBuilderParams Intercept(SerializationInterceptor.Attributes.AttributeBuilderParams originalAttributeBuilderParams, object context)
+        protected override void Intercept(in SerializationInterceptor.Attributes.AttributeParams originalAttributeParams, object context)
         {
             object value;
             switch (InterceptorId)
@@ -39,10 +39,9 @@ First we create our interceptor attribute, inheriting from the abstract class *S
                     value = "another value";
                     break;
                 default:
-                    return originalAttributeBuilderParams;
+                    return;
             }
-            originalAttributeBuilderParams.ConstructorArgs = new[] { value };
-            return originalAttributeBuilderParams;
+            originalAttributeParams.ConstructorArgs.First().ArgValue = value;
         }
     }
 
@@ -50,15 +49,15 @@ Then we place the interceptor attribute on the respective prop near the attribut
 
     public class Report
     {
-        [JsonProperty("Title")]
+        [JsonPropertyName("Title")]
         public string Title { get; set; }
 
-        [JsonPropertyInterceptor("some id")]
-        [JsonProperty("some value you want to intercept")]
+        [JsonPropertyNameInterceptor("some id")]
+        [JsonPropertyName("some value you want to intercept")]
         public string SomeValue { get; set; }
 
-        [JsonPropertyInterceptor("another id")]
-        [JsonProperty("another value you want to intercept")]
+        [JsonPropertyNameInterceptor("another id")]
+        [JsonPropertyName("another value you want to intercept")]
         public string AnotherValue { get; set; }
     }
 
@@ -69,13 +68,7 @@ Then we launch the serialization using the static class *SerializationIntercepto
         objType,
         (o, t) =>
         {
-            var serializer = new JsonSerializer { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
-            using var stream = new MemoryStream();
-            using var streamWriter = new StreamWriter(stream);
-            using var jsonTextWriter = new JsonTextWriter(streamWriter);
-            serializer.Serialize(jsonTextWriter, o, t);
-            jsonTextWriter.Flush();
-            return Encoding.Default.GetString(stream.ToArray());
+            return JsonSerializer.Serialize(o, t, new JsonSerializerOptions { ReferenceHandler = ReferenceHandler.Preserve });
         });
 
 Deserialization is as easy as that:
@@ -85,10 +78,7 @@ Deserialization is as easy as that:
         objType,
         (s, t) =>
         {
-            var serializer = new JsonSerializer();
-            using var streamReader = new StreamReader(s);
-            using var jsonTextReader = new JsonTextReader(streamReader);
-            return serializer.Deserialize(jsonTextReader, t);
+            return JsonSerializer.Deserialize(s, t, new JsonSerializerOptions { ReferenceHandler = ReferenceHandler.Preserve });
         });
 
 Hope this tutorial and package helped you. Good luck! :)
