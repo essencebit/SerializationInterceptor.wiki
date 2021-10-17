@@ -6,7 +6,7 @@ This package can be used to intercept attribute param values during serializatio
 === NOTES
 It's THREAD SAFE.
 === IMPORTANT
-Use this tool when no other option left. Avoid using it, as it drastically hits the performance due to heavy use of reflection behind the scene. Never use it in combo with *Newtonsoft.Json*, as the memory allocated for dynamically generated types will never get cleaned up, because of *Newtonsoft.Json* holding the references to those types in his internal cache for faster contract-resolve operations. You can use any serializer which does not implement any caching, or the caching can be disabled. For more info please go to *How It Work* section.
+Use this tool when no other option left. Avoid using it, as it drastically hits the performance due to heavy use of reflection behind the scene. Never use it in combo with *Newtonsoft.Json*, as the memory allocated for dynamically generated types will never get cleaned up, because of *Newtonsoft.Json* holding the references to those types in his internal cache for faster contract-resolve operations. You can use any serializer which does not implement any caching, or the caching can be disabled. For more info please go to ((*How It Works*)) section.
 === LIMITATIONS
 - Fields not supported. Only public non-static props are serialized/deserialized;
 - Root type and types of the props must be public(not declared in any non-public types either) and have a default parameterless constructor;
