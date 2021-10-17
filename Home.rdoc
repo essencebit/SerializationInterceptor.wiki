@@ -6,7 +6,7 @@ This package can be used to intercept attribute param values during serializatio
 === NOTES
 It's THREAD SAFE.
 === IMPORTANT
-Use this tool when no other option left. Avoid using it, as it drastically hits the performance due to heavy use of reflection behind the scene. Never use it in combo with *Newtonsoft.Json*, as the memory allocated for dynamically generated types will never get cleaned up, because of *Newtonsoft.Json* holding the references to those types in his internal cache for faster contract-resolve operations. You can use any serializer which does not implement any caching, or the caching can be disabled. For more info please go to ((*How It Works*)) section.
+Use this tool when no other option left. Avoid using it, as it drastically hits the performance due to heavy use of reflection behind the scene. Moreover, never use it in combo with *Newtonsoft.Json*, as the interceptor, in run-time, generates new types for each serialization/deserialization operation and passes those types to the serializer at hand. In case of *Newtonsoft.Json*, the memory allocated for the dynamically generated types will never get cleaned up, because of *Newtonsoft.Json* holding the references to those types in his internal cache for faster contract-resolve operations, and thus, the allocated memory will constantly grow. You can use *System.Text.Json* or any serializer which does not implement any caching, or the caching can be disabled.
 === LIMITATIONS
 - Fields not supported. Only public non-static props are serialized/deserialized;
 - Root type and types of the props must be public(not declared in any non-public types either) and have a default parameterless constructor;
@@ -80,5 +80,7 @@ Deserialization is as easy as that:
         {
             return JsonSerializer.Deserialize(s, t, new JsonSerializerOptions { ReferenceHandler = ReferenceHandler.Preserve });
         });
+
+
 
 Hope this tutorial and package helped you. Good luck! :)
